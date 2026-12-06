@@ -1,151 +1,60 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-<title>Bus Schedule Management System</title>
-<style>
-body {
-  font-family: Arial;
-  background: #eef3f8;
-  margin: 0;
-  padding: 20px;
-}
-h1 { text-align: center; color: #123456; }
-.container {
-  background: white;
-  padding: 20px;
-  max-width: 750px;
-  margin: auto;
-  border-radius: 12px;
-}
-button {
-  background: #1769aa;
-  color: white;
-  padding: 10px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  margin: 5px;
-}
-input {
-  padding: 10px;
-  margin: 6px;
-  width: 85%;
-}
-.bus {
-  background: #e4f1fc;
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 8px;
-}
-</style>
+    <title>Bus Schedule Management System</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-<h1>🚌 Bus Schedule Management System</h1>
+<header>
+    <h1>Bus Schedule Management System</h1>
+    <p>Find your bus schedule easily</p>
+</header>
 
 <div class="container">
 
-<h2>Admin - Add Bus Schedule</h2>
+    <h2>Search Bus</h2>
 
-<input id="bus" placeholder="Bus Number"><br>
-<input id="from" placeholder="Starting Point"><br>
-<input id="to" placeholder="Destination"><br>
-<input id="time" placeholder="Departure Time"><br>
-<input id="driver" placeholder="Driver Name"><br>
+    <form id="searchForm">
 
-<button onclick="addBus()">Add Bus</button>
+        <input type="text" id="source"
+        placeholder="Enter Source">
 
-<hr>
+        <input type="text" id="destination"
+        placeholder="Enter Destination">
 
-<h2>Passenger - Search Bus</h2>
+        <button type="submit">Search Bus</button>
 
-<input id="search" placeholder="Enter destination">
-<button onclick="searchBus()">Search</button>
+    </form>
 
-<div id="results"></div>
+    <h2>Available Bus Schedules</h2>
 
-<hr>
+    <table>
+        <thead>
+            <tr>
+                <th>Bus Number</th>
+                <th>Bus Name</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Date</th>
+            </tr>
+        </thead>
 
-<h2>Driver - Assigned Buses</h2>
-<div id="drivers"></div>
+        <tbody id="scheduleRows">
+            <tr>
+                <td colspan="7">Search for buses to see schedules.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p id="message"></p>
 
 </div>
 
-<script>
-let buses = [];
-
-function addBus() {
-  let b = {
-    number: document.getElementById("bus").value,
-    from: document.getElementById("from").value,
-    to: document.getElementById("to").value,
-    time: document.getElementById("time").value,
-    driver: document.getElementById("driver").value
-  };
-
-  if (!b.number || !b.from || !b.to ||
-      !b.time || !b.driver) {
-    alert("Please fill all details");
-    return;
-  }
-
-  buses.push(b);
-  alert("Bus schedule added successfully!");
-
-  displayBuses();
-
-  document.querySelectorAll("input").forEach(
-    input => input.value = ""
-  );
-}
-
-function displayBuses(list = buses) {
-  let output = "";
-
-  list.forEach((b, index) => {
-    output += `
-      <div class="bus">
-        <b>Bus:</b> ${b.number}<br>
-        <b>Route:</b> ${b.from} to ${b.to}<br>
-        <b>Time:</b> ${b.time}<br>
-        <b>Driver:</b> ${b.driver}<br>
-        <button onclick="deleteBus(${index})">
-          Delete
-        </button>
-      </div>`;
-  });
-
-  document.getElementById("results").innerHTML =
-    output || "No buses available";
-
-  document.getElementById("drivers").innerHTML =
-    buses.map(b =>
-      `<div class="bus">
-        Driver: ${b.driver}<br>
-        Bus: ${b.number}<br>
-        Route: ${b.from} to ${b.to}<br>
-        Time: ${b.time}
-      </div>`
-    ).join("") || "No assigned buses";
-}
-
-function searchBus() {
-  let destination =
-    document.getElementById("search").value.toLowerCase();
-
-  let filtered = buses.filter(b =>
-    b.to.toLowerCase().includes(destination)
-  );
-
-  displayBuses(filtered);
-}
-
-function deleteBus(index) {
-  buses.splice(index, 1);
-  displayBuses();
-}
-</script>
+<script src="app.js"></script>
 
 </body>
 </html>
